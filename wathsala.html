@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+<meta charset="UTF-8">
+<title>Birthday Web - Special Edition</title>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+<style>
+:root { --electric-color: #bc13fe; }
+body {margin:0;padding:0;background:black;overflow:hidden;font-family:sans-serif;color:white;text-align:center;}
+
+/* Border Animation */
+.border-animation {
+    position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+    pointer-events: none; z-index: 1000; border: 12px solid;
+    border-image: linear-gradient(45deg, red, orange, yellow, green, blue, indigo, violet, red) 1;
+    animation: borderPulse 6s linear infinite; box-sizing: border-box;
+}
+@keyframes borderPulse {
+    0% { border-image-source: linear-gradient(45deg, red, orange, yellow, green, blue, indigo, violet, red); }
+    100% { border-image-source: linear-gradient(405deg, red, orange, yellow, green, blue, indigo, violet, red); }
+}
+
+h1, .electric-container, .signature, .love-note { opacity: 0; transition: opacity 2s ease-in-out; position: relative; z-index: 10; }
+h1 {font-size:3rem; margin-top:8vh; font-family:'Pacifico', cursive;}
+.gradient-text {background-image:repeating-linear-gradient(45deg,red,orange 10%,yellow 20%,green 30%,blue 40%,indigo 50%,violet 60%,red 70%);background-size:200% 200%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:stripedRainbow 6s linear infinite;}
+@keyframes stripedRainbow {0%{background-position:0% 0%;}100%{background-position:100% 100%;}}
+
+.electric-container { position: relative; width: 90%; max-width: 650px; margin: 20px auto; padding: 30px; }
+.electric-border-only { position: absolute; top: 0; left: 0; right: 0; bottom: 0; border: 3px solid var(--electric-color); border-radius: 15px; filter: url(#lightning-effect); box-shadow: 0 0 15px var(--electric-color); pointer-events: none; }
+.glow-layer { position: absolute; top: 0; left: 0; right: 0; bottom: 0; border: 2px solid var(--electric-color); filter: blur(8px); opacity: 0.6; pointer-events: none; border-radius: 15px; }
+
+p { font-size: 1.4rem; font-weight: 500; line-height: 1.8; margin: 0; background-image: linear-gradient(90deg, #00fffb, #00aaff, #00fffb); background-size: 200% 200%; -webkit-background-clip: text; -webkit-text-fill-color: transparent; animation: stripedRainbow 8s linear infinite; text-shadow: 0 0 7px rgba(0, 255, 251, 0.3); position: relative; z-index: 15; }
+
+#star-bg { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
+.star { position: absolute; background: white; border-radius: 50%; box-shadow: 0 0 5px white; opacity: 0; animation: twinkle 4s linear infinite; }
+@keyframes twinkle { 0%, 100% { opacity: 0; } 50% { opacity: 1; } }
+
+#moon-image { position: fixed; top: 30px; left: 50%; transform: translateX(-50%); width: 120px; z-index: 10; animation: gentleWobble 10s ease-in-out infinite alternate; }
+@keyframes gentleWobble { 0% { transform: translateX(-50%) translateY(0px) rotate(0deg); } 100% { transform: translateX(-50%) translateY(-5px) rotate(2deg); } }
+
+.signature {font-size:1.1rem; color:white; text-shadow:0 0 10px pink; animation:pulse 2s infinite; margin-top:10px;}
+.love-note {font-size:1rem; color:white; margin-top:10px;}
+
+canvas {position:fixed; top:0; left:0; z-index:0; display: block;}
+#unmute-button { background-color: #ff007f; color: white; padding: 25px 50px; border: 5px solid white; border-radius: 20px; font-size: 1.5rem; font-weight: bold; cursor: pointer; position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 10000; animation: attentionPulse 1.5s infinite alternate; box-shadow: 0 0 20px #ff007f; }
+@keyframes attentionPulse { 0% { transform: translate(-50%, -50%) scale(1); } 100% { transform: translate(-50%, -50%) scale(1.05); } }
+.svg-container { position: absolute; width: 0; height: 0; }
+</style>
+</head>
+<body>
+
+<svg class="svg-container">
+    <defs>
+      <filter id="lightning-effect" x="-20%" y="-20%" width="140%" height="140%">
+        <feTurbulence type="turbulence" baseFrequency="0.03" numOctaves="5" result="noise">
+          <animate attributeName="seed" from="1" to="100" dur="5s" repeatCount="indefinite" />
+        </feTurbulence>
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="12" />
+      </filter>
+    </defs>
+</svg>
+
+<div class="border-animation"></div>
+<img id="moon-image" src="https://files.catbox.moe/gm5udi.png" alt="Moon">
+<div id="star-bg"></div>
+<audio id="music-player" loop><source src="https://files.catbox.moe/l8t1cj.mp3" type="audio/mp3"></audio>
+
+<button id="unmute-button" onclick="unmuteMusic()">පෝන් එකේ සද්දෙ පොඩ්ඩක් වැඩි කරලා<br>මේ රෝස පාට කොටුව ඔබන්න😁</button>
+
+<h1 id="main-title"><span class="gradient-text">Wish your Happy magical Birthday Wathsala</span> 🎂</h1>
+
+<div id="electric-wrap" class="electric-container">
+    <div class="electric-border-only"></div>
+    <div class="glow-layer"></div>
+    <p id="message-body"> දන්නවද මට ඔයාව ගොඩාක් වටිනවා <span style="-webkit-text-fill-color: initial;">🥺❤️</span>ඔයගෙ ලස්සන හිනාවට තමා මම ආසම<span style="-webkit-text-fill-color: initial;">😍.</span>කියන්න තියෙන්නෙ මට පොඩි දෙයයි<span style="-webkit-text-fill-color: initial;">☺️</span>හැමදාම හිනාවෙලා සතුටින් පරිස්සමින් ඉන්න<span style="-webkit-text-fill-color: initial;">🥹</span>.<br>HAPPY <span style="-webkit-text-fill-color: initial;"></span>BIRTHDAY <span style="-webkit-text-fill-color: initial;"></span> WATHSALA<span style="-webkit-text-fill-color: initial;">🎂</span></p>
+</div>
+
+<div id="signature-text" class="signature">💌 “Dear Wathsala, every heartbeat of mine whispers your name...”</div>
+<div id="love-note-text" class="love-note">web site coder with by Tharindu Deshan🔥</div>
+
+<canvas id="animationCanvas"></canvas>
+
+<script>
+function unmuteMusic() {
+    document.getElementById('music-player').play(); 
+    document.getElementById('unmute-button').style.display = 'none';
+    ['main-title','electric-wrap','signature-text','love-note-text'].forEach(id => {
+        document.getElementById(id).style.opacity = '1';
+        document.getElementById(id).style.pointerEvents = 'auto';
+    });
+}
+
+// Background Stars
+function createStars() {
+    const starContainer = document.getElementById('star-bg');
+    for (let i = 0; i < 300; i++) {
+        const star = document.createElement('div');
+        star.classList.add('star');
+        const size = Math.random() * 2 + 1;
+        star.style.width = size+'px'; star.style.height = size+'px';
+        star.style.top = Math.random()*100+'vh'; star.style.left = Math.random()*100+'vw';
+        star.style.animationDelay = Math.random()*4+'s';
+        starContainer.appendChild(star);
+    }
+}
+createStars();
+
+const canvas = document.getElementById("animationCanvas");
+const ctx = canvas.getContext("2d");
+const M = Math;
+const v = 32;
+const hPath = [];
+const heartParticles = [];
+const neonColors = ['#ff00ff', '#00ffff', '#39ff14', '#ffff00', '#ff6600'];
+let particles = [];
+const dots = [];
+
+function resize() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    updateHeartPath();
+}
+window.addEventListener("resize", resize);
+
+function updateHeartPath() {
+    hPath.length = 0;
+    for (let i = 0; i < 6.3; i += 0.2) {
+        hPath.push([
+            canvas.width / 2 + 180 * M.pow(M.sin(i), 3), 
+            canvas.height / 2 + 10 * (-(15 * M.cos(i) - 5 * M.cos(2 * i) - 2 * M.cos(3 * i) - M.cos(4 * i)))
+        ]);
+    }
+}
+
+function initHeart() {
+    for (let i = 0; i < v; i++) {
+        const f = [];
+        const x = M.random() * canvas.width;
+        const y = M.random() * canvas.height;
+        const H = i / v * 80 + 280;
+        const S = M.random() * 40 + 60;
+        const B = M.random() * 60 + 20;
+        for (let k = 0; k < v; k++) {
+            f[k] = { x, y, X: 0, Y: 0, R: (1 - k / v) + 1, S: M.random() + 1, q: ~~(M.random() * v), D: i % 2 * 2 - 1, F: M.random() * 0.2 + 0.7, f: `hsla(${~~H},${~~S}%,${~~B}%,.15)` };
+        }
+        heartParticles.push(f);
+    }
+}
+
+// Cyan Dots initialization (More dots and faster)
+for (let i = 0; i < 50; i++) {
+    dots.push({
+        x: M.random() * window.innerWidth,
+        y: M.random() * window.innerHeight,
+        speed: M.random() * 7 + 5, 
+        radius: M.random() * 1.5 + 0.5 
+    });
+}
+
+function createFirework() {
+    const x = M.random() * canvas.width;
+    const y = M.random() * canvas.height / 2;
+    const count = 50;
+    const angleIncrement = (M.PI * 2) / count;
+    const color = neonColors[M.floor(M.random() * neonColors.length)];
+    for (let i = 0; i < count; i++) {
+        const angle = i * angleIncrement;
+        const speed = M.random() * 5 + 2;
+        particles.push({x, y, dx: M.cos(angle) * speed, dy: M.sin(angle) * speed, alpha: 1, color});
+    }
+}
+
+function renderParticle(p) {
+    ctx.fillStyle = p.color || p.f;
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.R || 2, 0, M.PI * 2);
+    ctx.fill();
+}
+
+function loop() {
+    ctx.fillStyle = "rgba(0,0,0,0.2)";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    // Fixed Cyan Dots: Covers whole screen and moves faster
+    dots.forEach(dot => {
+        ctx.shadowBlur = 15;
+        ctx.shadowColor = '#00ffff';
+        ctx.fillStyle = '#00ffff';
+        ctx.beginPath();
+        ctx.arc(dot.x, dot.y, dot.radius, 0, M.PI * 2);
+        ctx.fill();
+        
+        dot.y += dot.speed;
+        dot.x += (dot.speed / 5);
+
+        if (dot.y > canvas.height) {
+            dot.y = -10;
+            dot.x = M.random() * canvas.width;
+        }
+        if (dot.x > canvas.width) {
+            dot.x = 0;
+        }
+    });
+    ctx.shadowBlur = 0;
+
+    // Fireworks
+    particles.forEach((p, i) => {
+        p.x += p.dx; p.y += p.dy; p.alpha -= 0.02;
+        ctx.globalAlpha = M.max(0, p.alpha);
+        renderParticle(p);
+        if (p.alpha <= 0) particles.splice(i, 1);
+    });
+    ctx.globalAlpha = 1;
+
+    // Heart Animation
+    heartParticles.forEach(f => {
+        const u = f[0]; const q = hPath[u.q];
+        const dx = u.x - q[0]; const dy = u.y - q[1];
+        const dist = M.sqrt(dx*dx + dy*dy);
+        if (dist < 10) {
+            if (M.random() > 0.95) u.q = ~~(M.random() * v);
+            else { u.q = (u.q + u.D + v) % v; }
+        }
+        u.X += -dx/dist*u.S; u.Y += -dy/dist*u.S;
+        u.x += u.X; u.y += u.Y; u.X *= u.F; u.Y *= u.F;
+        f.forEach((p, k) => {
+            if(k > 0) { p.x -= (p.x - f[k-1].x)*0.7; p.y -= (p.y - f[k-1].y)*0.7; }
+            renderParticle(p);
+        });
+    });
+
+    requestAnimationFrame(loop);
+}
+
+resize(); initHeart();
+// Double the fireworks (every 1 second instead of 2)
+setInterval(createFirework, 1000); 
+loop();
+</script>
+</body>
+</html>
+
